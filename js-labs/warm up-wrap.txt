@@ -188,6 +188,49 @@ retro part
 
 3. actually the way i make it work is that i divide every stage for example the backend in different stages and i asked for an explanation and a practical example of what the ai change and in what files, then i checked the files and tried to ask a lot of questions in order to understand all the functionality. but yeah im going to ask you if anything feels fuzzy. i liked the the endpoints and the testing of them and tha apis alson was something i liked. 
 
+day 25 arrays
+warm up
+1. ReferenceError you missed the return
+2. "hola " , hola cliente
+3. undefined
+4. a funcition you give to another function, () => ()=> returns another function
+5. january 31st 2026
+
+task 1 predictions
+a) 3 
+b) 2
+c) 1, 0, 0,2,3
+d) ana, luis, martha
+
+wrap
+one sentence: is a list of objects inside a const
+
+1. is the position of each element in a array, 0
+2. when you do know how many elements there is inside an array, and the classic for is when you know it
+3. because it was already declare
+4. 3
+5. b
+6. undefined
+7. c
+8. 3
+9. 30
+10. 10
+11. objects
+12. 15
+13. well you have to put the for inside a function, you are calling i and is not defined 
+14. const lastItem = (list) => {
+  const item = list[list.length -1];
+  return item
+};
+15. const countAbove = (numbers, limit) => {
+  let count = 0;
+  for(const n of numbers){
+    if(n > limit){
+    count++;
+  }
+  }
+return count;
+};
 
 
 
