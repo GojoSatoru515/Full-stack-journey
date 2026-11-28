@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Day 26: Studio Catalog</title>
+    </head>
+    <body>
+        <h1>Studio Catalog</h1>
+        <script> 
+        const catalog = ["Logo Design", "Business Cards", "Landing Page", "Social Media Kit", "Brand Manual"];
+        const prices = [3500, 800, 6000, 2500, 9000];
+
+        const capitalizeWords = (text) => {
+            const word = text.split(" ");
+            for (let i = 0; i < word.length; i++) {
+                word[i] = word[i].charAt(0).toUpperCase() + word[i].slice(1).toLowerCase();
+            }
+            return word.join(" ");
+        };
+
+        const findProduct = (list, search) => {
+            const text = search.toLowerCase();
+            return list.find((item) => 
+                item.toLowerCase().includes(text)) ?? `Not found`;
+        };
+
+        const removeProduct = (list,name) => {
+            const index = list.indexOf(name);
+            if(index === -1){
+                return `Not found`;
+            }
+            return list.splice(index,1)[0];
+        };
+
+        const sortPricesAsc = (list) => {
+            const sorted = list.slice().sort((a,b) => a - b);
+            return sorted;
+        };
+
+        const topExpensive = (list, n) => {
+            const sorted = list.slice().sort((a,b) => b - a);
+            let array = [];
+            for(let i=0; i < n; i++){
+                const index = sorted[i];
+                array.push(index);
+            }
+            return array;
+        };
+
+        console.log(capitalizeWords("aNA mARÍA lópez"));   // Ana María López
+        console.log(capitalizeWords("café la sierra"));    // Café La Sierra
+        console.log(capitalizeWords("x"));                 // X
+
+        console.log(findProduct(catalog, "page"));         // Landing Page
+        console.log(findProduct(catalog, "CARD"));         // Business Cards
+        console.log(findProduct(catalog, "video"));        // Not found
+
+        console.log(sortPricesAsc(prices));                // [800, 2500, 3500, 6000, 9000]
+        console.log(prices);                               // [3500, 800, 6000, 2500, 9000] ← unchanged
+        console.log(topExpensive(prices, 3));              // [9000, 6000, 3500]
+        console.log(topExpensive(prices, 1));              // [9000]
+
+        console.log(removeProduct(catalog, "Business Cards"));   // Business Cards
+        console.log(catalog.length);                              // 4
+        console.log(removeProduct(catalog, "Video"));             // Not found
+        console.log(catalog.join(" | "));   // Logo Design | Landing Page | Social Media Kit | Brand Manual
+
+
+        </script>
+    </body>
+</html>

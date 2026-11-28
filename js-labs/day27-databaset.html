@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Day 27: Data Set</title>
+    </head>
+    <body>
+        <h1>Data Set</h1>
+        <script> 
+        const rawEmails = ["  ANA@Mail.com ", "luis@mail.com", "", " MARTA@mail.COM", "not-an-email", "   ", "Pedro@Studio.mx"];
+        const amounts = [1200, 350.5, 8000, 99.99, 4500];
+        const roundMoney = (amount) => {return Math.round(amount *100) / 100;};
+
+        const cleanEmails = (list) => list.map((n) => n.trim().toLowerCase()).filter((n) => n !== "");
+
+        const validEmails = (list) => list.filter((n) => n.includes("@"));
+
+        const applyIva = (list) => list.map((n) => {
+             return roundMoney(n * 1.16);
+        });
+
+        const bigInvoices = (list,min) => list.filter((n) => n >= min);
+
+        const printReport = (emails) => emails.forEach((email, i) => console.log(`${i +1}. ${email}`));
+
+        const cleaned = cleanEmails(rawEmails);
+        console.log(cleaned);         // ["ana@mail.com", "luis@mail.com", "marta@mail.com", "not-an-email", "pedro@studio.mx"]
+        console.log(cleaned.length);  // 5
+
+        const valid = validEmails(cleaned);
+        console.log(valid.length);    // 4
+        console.log(rawEmails.length);// 7 ← the original is untouched
+
+        console.log(applyIva(amounts));             // [1392, 406.58, 9280, 115.99, 5220]
+        console.log(amounts);                       // [1200, 350.5, 8000, 99.99, 4500] ← unchanged
+        console.log(bigInvoices(amounts, 1000));    // [1200, 8000, 4500]
+        console.log(bigInvoices(amounts, 10000));   // []
+        console.log(bigInvoices(applyIva(amounts), 5000));   // [9280, 5220] ← chained functions
+
+        printReport(valid);
+        // 1. ana@mail.com
+        // 2. luis@mail.com
+        // 3. marta@mail.com
+        // 4. pedro@studio.mx
+
+        console.log(`${valid.length} valid contacts | ${bigInvoices(amounts,1000).length} invoices over $1000`);
+
+
+
+
+        </script>
+    </body>
+</html>

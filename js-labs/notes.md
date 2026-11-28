@@ -49,3 +49,32 @@
 
 ## Still slipping
 - no keyword inside a function → CHANGES the outer variable (stock = stock - 1 → 4)
+
+# Day 26: Search, slice, sort
+
+## Searching
+- includes(x)  → true/false (EXACT item; capitals count)
+- indexOf(x)   → index, or -1
+- find(cb)     → the FIRST item where cb returns true, or undefined (stops there)
+- findIndex(cb)→ its index, or -1
+- find(...) ?? "Not found"  → a default when nothing matches
+- array.includes = exact item · string.includes = contains text
+
+## slice vs splice
+- slice(start, end) → a COPY of a piece · end NOT included · original unchanged
+  slice(2) = from index 2 to the end · slice() = a full copy
+- splice(start, count) → REMOVES from the original · returns the removed items IN AN ARRAY
+  splice(i, 1)[0] = the removed item itself
+
+## Strings ↔ arrays
+- "a-b".split("-") → ["a", "b"]  (pieces are strings)
+- ["a", "b"].join("-") → "a-b"
+- pattern: split → change each piece → join
+
+## Sorting
+- sort() with no callback sorts as TEXT → [1, 10, 100, 9] ❌
+- numbers: sort((a, b) => a - b) ascending · (b - a) descending
+- sort and reverse MUTATE → copy first: list.slice().sort(...)
+
+## Mutate: push pop shift unshift splice sort reverse
+## Don't mutate: slice includes indexOf find findIndex join
