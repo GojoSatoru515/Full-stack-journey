@@ -78,3 +78,30 @@
 
 ## Mutate: push pop shift unshift splice sort reverse
 ## Don't mutate: slice includes indexOf find findIndex join
+
+# Day 27: map, filter, forEach
+
+## What do I want back?
+| I want...                          | Use        | Returns                     |
+| every item transformed             | map        | new array, SAME length      |
+| all items that pass a test         | filter     | new array (or [] if none)   |
+| the first item that passes         | find       | item (or undefined)         |
+| to DO something with each item     | forEach    | undefined (always)          |
+| a loop I can stop early            | for/for...of | —                         |
+
+## Rules
+- the callback MUST return: (n) => n * 2  or  (n) => { return n * 2; }
+  braces without return → [undefined, undefined, ...]
+- the callback can take the index: (item, i) => `${i + 1}. ${item}`
+- map / filter don't mutate the original
+- chain: list.filter(...).map(...).join(...)  → filter FIRST
+- nothing can be chained after forEach
+
+## Don't use forEach to...
+- build a new array (use map / filter)
+- get a value back (it returns undefined)
+- stop early (it can't break)
+
+## Traps
+- "a" + 0 → "a0" (string + number = concatenation)
+- fn.length = its number of parameters → call it first: fn(args).length

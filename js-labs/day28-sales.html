@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Day 28: Sales</title>
+    </head>
+    <body>
+        <h1>Sales</h1>
+        <script> 
+        const sales = [1200, 350, 8000, 99.99, 4500, 2300];
+        const categories = ["Web", "Print", "Web", "Print", "Branding", "Web"];
+        const roundMoney = (amount) => {
+            return Math.round(amount * 100) / 100;
+        };
+
+        const total = (list) => roundMoney(list.reduce((acc, n) => acc + n, 0));
+
+        const average = (list) => {
+            if(list.length === 0){
+                return 0;
+            }
+            return roundMoney(total(list) / list.length)
+        };
+
+        const totalByCategory = (amounts, cats, category) => total(amounts.filter((a, i) => cats[i] === category));
+
+        const hasBigSale = (list, limit) => list.some((n) => n >= limit);
+
+        const allValid = (list) => list.every((n) => typeof n === "number" && n > 0);
+
+        console.log(total(sales));                                   // 16449.99
+        console.log(total([]));                                      // 0
+        console.log(average(sales));                                 // 2741.67
+        console.log(average([5, 10]));                               // 7.5
+        console.log(average([]));                                    // 0
+        console.log(totalByCategory(sales, categories, "Web"));      // 11500
+        console.log(totalByCategory(sales, categories, "Print"));    // 449.99
+        console.log(totalByCategory(sales, categories, "Video"));    // 0
+        console.log(hasBigSale(sales, 5000));                        // true
+        console.log(hasBigSale(sales, 10000));                       // false
+        console.log(allValid(sales));                                // true
+        console.log(allValid([100, -50, 30]));                       // false
+        console.log(allValid([100, "30", 20]));                      // false
+
+
+        console.log(`Total $${total(sales)} | Avg $${average(sales).toFixed(2)} | Web $${totalByCategory(sales, categories, "Web").toFixed(2)} | Big sale: ${hasBigSale(sales,5000) ? "yes": "no"}`);
+
+
+        </script>
+    </body>
+</html>
