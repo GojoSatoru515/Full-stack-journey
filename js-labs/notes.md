@@ -105,3 +105,55 @@
 ## Traps
 - "a" + 0 → "a0" (string + number = concatenation)
 - fn.length = its number of parameters → call it first: fn(args).length
+
+# Day 28: reduce, some, every
+
+## reduce → many values into ONE
+list.reduce((acc, item) => NEW acc, initialValue)
+- acc = the running result · item = the current one
+- whatever the callback RETURNS becomes the next acc
+- ALWAYS give the initial value: [].reduce(...) without it → TypeError
+- start with: 0 to add · 1 to multiply · "" to build text
+- sum:   (acc, n) => acc + n, 0
+- count: (count, x) => test ? count + 1 : count, 0
+- max:   (max, n) => n > max ? n : max, 0
+
+## some / every → true or false
+- some  = at least one passes? (stops at the first true)  · [] → false
+- every = all of them pass?    (stops at the first false) · [] → true
+- find returns the ITEM; some returns true/false
+
+## Chains
+list.filter(...).map(...).reduce(..., 0)
+filter with index: amounts.filter((a, i) => cats[i] === "Web")
+
+## Traps
+- never put a line break right after return (ASI → undefined)
+- validate the type first: typeof n === "number" && n > 0
+- average = total(list) / length, with a guard for []
+
+# Day 29: 2-D arrays, reference vs value
+
+## 2-D arrays (tables)
+- table[row][col] → read left to right: table[1] = row 1, then [0] = its first cell
+- table.length = rows · table[0].length = columns
+- per ROW: table.map((row) => ...)    (a row is an item)
+- per COLUMN: loop over column indexes, then over every row → row[i]
+- first column: table.map((row) => row[0])
+
+## Reference vs value
+- numbers/strings/booleans are COPIED:  let q = p; q = 10 → p unchanged
+- arrays share the ADDRESS:             const b = a; b.push(2) → a changed too
+- real copy:                            const c = a.slice() → independent
+- [5] === [5] → false (different arrays) · a === b → true (same address)
+- inside a function: MUTATE (push) → caller changes · REASSIGN (arr = []) → caller doesn't
+
+## Shallow copy trap
+- table.slice() copies only the outer array; rows are still shared
+- deep copy of a table: table.map((row) => row.slice())
+
+## Pure with arrays
+- copy → change the copy → return the copy (never touch the parameter)
+
+## Loop keywords
+- return = exit the FUNCTION · break = exit the LOOP · continue = skip THIS pass

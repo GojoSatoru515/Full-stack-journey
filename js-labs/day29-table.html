@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Day 29: Table</title>
+    </head>
+    <body>
+        <h1>Tables</h1>
+        <script>
+            const longestStreak = (sales,goal) => {
+                let streak = 0;
+                let bestStreak = 0;
+                for(const sale of sales){
+                    if(sale < goal) {
+                        streak = 0;
+                        continue;
+                    }
+                    streak++;
+                    if(streak > bestStreak) {
+                        bestStreak = streak;
+                    }
+                }
+                return bestStreak;
+            };
+
+            const maxWindowSum = (sales, k) => {
+                if(sales.length < k) {
+                    return 0;
+                }
+                let currentSum = 0;
+                let best = 0;
+                for(let i = 0; i < k; i++) {
+                    currentSum += sales[i];
+                }
+                best = currentSum;
+                for(let i = k; i <sales.length; i++) {
+                    currentSum = currentSum + sales[i] - sales[i-k];
+                    best = Math.max(best,currentSum);
+                }
+                return best;
+            };
+
+            const sellers = ["Ana", "Luis", "Marta"];
+            const table = [
+            [1200, 800, 950],
+            [400, 1100, 700],
+            [0, 650, 1300],
+            ];
+
+            const rowTotals = (table) => table.map((row) => row.reduce((acc, sale) => acc + sale, 0));
+
+
+            const columnTotals = (table) => {
+                const totals = [];
+                for(let i = 0; i < table[0].length; i++) {
+                    let total = 0;
+                    for(const row of table) {
+                        total += row[i];
+                    }
+                    totals.push(total);
+                }
+                return totals;
+            };
+
+
+            const addDay = ( table, newColumn) => table.map((row, i) => {
+                const copy = row.slice();
+                copy.push(newColumn[i]);
+                return copy;
+            });
+
+
+
+
+            console.log(rowTotals(table));       // [2950, 2200, 1950]
+            console.log(columnTotals(table));    // [1600, 2550, 2950]
+
+            const updated = addDay(table, [500, 300, 900]);
+            const totals = rowTotals(table);
+            const best = totals.reduce((max, n) => n>max ? n : max, 0);
+            const bestIndex = totals.indexOf(best);
+
+            
+            console.log(`Best seller: ${sellers[bestIndex]} ($${best})`);
+
+            console.log(updated);                // [[1200, 800, 950, 500], [400, 1100, 700, 300], [0, 650, 1300, 900]]
+            console.log(table[0].length);        // 3 ← the original rows are untouched
+            console.log(updated[0] === table[0]);// false ← a real copy, not the same row
+            console.log(columnTotals(updated));  // [1600, 2550, 2950, 1700]
+            console.log(rowTotals(updated));     // [3450, 2500, 2850]
+
+            console.log(maxWindowSum([500, 1200, 1300, 900, 1500], 2));  // 2500 (1200 + 1300)
+            console.log(maxWindowSum([500, 1200, 1300, 900, 1500], 3));  // 3700 (1300 + 900 + 1500)
+            console.log(maxWindowSum([500], 2));                         // 0
+
+            console.log(longestStreak([500, 1200, 1300, 900, 1500, 1600, 1700, 200], 1000));  // 3
+            console.log(longestStreak([1200, 1300], 1000));    // 2  (every day counts)
+            console.log(longestStreak([100, 200], 1000));      // 0  (no good days)
+            console.log(longestStreak([], 1000));              // 0  (no data)
+            console.log(longestStreak([1000, 999, 1000], 1000)); // 1  (exactly the goal counts; 999 breaks it)
+
+
+
+        </script>
+    </body>
+</html>

@@ -344,13 +344,52 @@ and every evaluates if every value in the array fulfills the parameter
 10. false
 11. false
 12. 50
-13. you forgot the return inside the {}.
-const sum = [1, 2, 3].reduce((acc, n) => {return 
-  acc + n;}, 0);
+13. you forgot tyeah he return inside the {}.
+const sum = [1, 2, 3].reduce((acc, n) => {
+  return acc + n;}, 0);
 
-14. const countLong = (words) => words.reduce((text, i) => text.length > 5,0);
+14. const countLong = (words) => words.reduce((count, word) => word.length > 5 ? count + 1,0);
 
 15. const anyEmpty = (list) => list.some((s) => s === "");
+
+Day 29
+1.true and 9
+2.  const countLong = (words) => words.reduce((count, word) => word.length > 3 ? count + 1, count, 0);
+3. typeError cause the ASI problem return and the action must be in the same line
+4. [].reduce((acc, n) => acc + n, 0), you forgot the initial value, in this case it woulb be 0 cause its empty 
+5. true, cause you have to put a condition for string around of values in an array.
+
+wrap
+one sentence: because  variables does not hold the array it holds a reference
+
+1.table[row][column] and is liske spread sheet from excel or a table from SQL
+2. you dont copy the array you copied the reference to the array and when you copy the number well you copy the number
+3. is the same problem as the answer before, you copy the reference, so the rows are share references
+4. 5
+5. 2
+6. 10 i think
+7. [1]
+8. [1,2]
+9. undefined 
+10. true
+11. [9,0]
+12. [9]
+13. const withBonus = (list) => {
+  const num = list.slice();
+  num.push(500);
+  return num;
+};
+const salaries = [1000, 2000];
+const result = withBonus(salaries);
+console.log(salaries);   // [1000, 2000, 500] 😬 
+/* you have to make a copy of the array then made the changes there */
+14. const firstColumn = (table) => table.map((row) => row[0]);
+15. const removeFirst = (list) => {
+  const list2 = list.slice(1);
+  return list2;
+};
+
+
 
 
 
