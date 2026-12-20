@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Day 32: Summary</title>
+    </head>
+    <body>
+        <h1>Summary</h1>
+        <script>
+        const sales = [
+  { product: "Logo",       category: "Branding", month: "Oct", amount: 3500 },
+  { product: "Website",    category: "Web",      month: "Oct", amount: 12000 },
+  { product: "Cards",      category: "Print",    month: "Oct", amount: 800 },
+  { product: "Logo",       category: "Branding", month: "Nov", amount: 4200 },
+  { product: "Website",    category: "Web",      month: "Nov", amount: 9500 },
+  { product: "Social Kit", category: "Social",   month: "Nov", amount: 11000 },
+  { product: "Cards",      category: "Print",    month: "Dec", amount: 950 },
+  { product: "Website",    category: "Web",      month: "Dec", amount: 15000 },
+];
+        
+
+        const totalsBy = (list, field) => {
+            const totals = {};
+            for(const sale of list){
+                const key = sale[field];
+                totals[key] = (totals[key] ?? 0) + sale.amount;
+            }
+            return totals;
+        };
+
+        const countBy = (list, field) => {
+            const total = {};
+            for(const sale of list){
+                const key = sale[field];
+                total[key] = (total[key] ?? 0) + 1;
+            }
+            return total;
+        };
+
+        const objectTotal = (obj) =>
+            Object.values(obj).reduce((acc, n) => acc + n, 0);
+        
+
+        const bestKey = (obj) => {
+            let best = "";
+            let max = 0;
+            for(const entry of Object.entries(obj)){
+                if(entry[1] > max){
+                    max = entry[1];
+                    best = entry[0];
+                }
+            }
+            return best;
+        };
+        
+        const formatSummary = (obj) => 
+            Object.entries(obj).map((entry) => `${entry[0]} $${entry[1].toFixed(2)}`);
+    
+
+        
+        const byCategory = totalsBy(sales, "category");
+        const byMonth = totalsBy(sales, "month");
+
+        console.log(byCategory);                     // {Branding: 7700, Web: 36500, Print: 1750, Social: 11000}
+        console.log(byMonth);                        // {Oct: 16300, Nov: 24700, Dec: 15950}
+        console.log(totalsBy([], "category"));       // {}
+        console.log(countBy(sales, "month"));        // {Oct: 3, Nov: 3, Dec: 2}
+        console.log(countBy(sales, "product"));      // {Logo: 2, Website: 3, Cards: 2, Social Kit: 1}
+        console.log(objectTotal(byCategory));        // 56950
+        console.log(objectTotal(byMonth));           // 56950 ← same total, grouped differently
+        console.log(bestKey(byCategory));            // Web
+        console.log(bestKey(byMonth));               // Nov
+        console.log(bestKey(countBy(sales, "product")));   // Website
+        console.log(formatSummary(byCategory));      // ["Branding: $7700.00", "Web: $36500.00", "Print: $1750.00", "Social: $11000.00"]
+
+        console.log(formatSummary(byCategory).join(" | "));
+
+        </script>
+    </body>
+</html>

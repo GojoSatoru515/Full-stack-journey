@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Day 31: Clients</title>
+    </head>
+    <body>
+        <h1>Clients</h1>
+        <script>
+        const client = {
+            name: "Ana Lopez",
+            company: "Estudio Norte",
+            email: "ana@estudionorte.mx",
+            rate: 450,
+            hours: [3, 5.5, 2, 4],
+            address: {
+                city:"Chihuahua",
+                state:"Chih."
+            },
+            active: true,
+            
+            label() {
+                return `${this.name} (${this.company})`;
+            },
+            totalHours() {
+                return this.hours.reduce((total, h) => total + h, 0);
+            },
+            invoiceAmount() {
+                return this.totalHours() * this.rate;
+            },
+            location() {
+                return `${this.address.city}, ${this.address.state}`;
+            }
+
+        };
+        
+        console.log(client.label());          // Ana López (Estudio Norte)
+        console.log(client.totalHours());     // 14.5
+        console.log(client.invoiceAmount());  // 6525
+        console.log(client.location());       // Chihuahua, Chih.
+
+        const field = "email";
+        console.log(client[field]);           // ana@estudionorte.mx
+        console.log(client.phone);            // undefined
+
+        client.phone = "614-123-4567";
+        client.rate = 500;
+        delete client.active;
+        client.hours.push(6);
+
+        console.log(client.phone);            // 614-123-4567
+        console.log(client.active);           // undefined
+        console.log(client.totalHours());     // 20.5
+        console.log(client.invoiceAmount());  // 10250 ← the methods use the NEW data automatically
+
+        console.log(`${client.label()} | ${client.location()} | ${client.totalHours()} h X $${client.rate} = $${client.invoiceAmount().toFixed(2)}`);
+
+        </script>
+    </body>
+</html>

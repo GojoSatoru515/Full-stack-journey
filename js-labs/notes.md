@@ -157,3 +157,96 @@ filter with index: amounts.filter((a, i) => cats[i] === "Web")
 
 ## Loop keywords
 - return = exit the FUNCTION · break = exit the LOOP · continue = skip THIS pass
+
+# Week 5: Arrays
+
+## Basics
+- index from 0 · last = arr[arr.length - 1] · loop with <, never <=
+- push/unshift → new LENGTH · pop/shift → removed ITEM (all mutate)
+- for = need the index · for...of = values only
+
+## Search
+- includes → true/false (exact) · indexOf → index or -1
+- find → first ITEM or undefined · findIndex → index or -1
+- some / every → TRUE/FALSE (not the item!)
+
+## Copy / cut
+- slice(start, end) → copy, END EXCLUDED · slice(n) = from n to the end · slice() = full copy
+- splice(i, count) → REMOVES from the original, returns an array → [0]
+
+## Transform / combine
+- map → same length · filter → all that pass (or []) · forEach → undefined
+- reduce((acc, x) => NEW acc, initial) → one value
+  sum: acc + x, 0 · count: test ? acc + 1 : acc, 0 · max: x > acc ? x : acc, 0
+- sort((a, b) => a - b) ascending · b - a descending · copy first: list.slice().sort(...)
+- Math.max needs separate numbers → for an array use the reduce max
+
+## Patterns
+- unique values: list.filter((x, i) => list.indexOf(x) === i)
+- group with parallel arrays: amounts.filter((a, i) => labels[i] === label)
+- rank parallel arrays: sort the INDEXES, then map each index to its text
+- don't hard-code: build lists from the data
+
+## Reference vs value
+- numbers are COPIED: let y = x; y = 8 → x unchanged
+- arrays share the ADDRESS: b = a → same array · slice() → a real copy
+- [1] === [1] → false
+
+# Day 31: Objects
+
+- object = ONE thing with named values: { name: "Ana", rate: 450 }
+- property = key: value · typeof {} → "object"
+- array = list by POSITION · object = one thing by NAME
+
+## Reading
+- obj.name        → the usual way
+- obj["full name"]→ keys with spaces
+- obj[key]        → key stored in a variable (obj.key looks for a literal "key"!)
+- missing → undefined · nested: obj.address.city · obj.tags[0]
+- obj.missing.x → TypeError (can't read from undefined)
+
+## Changing (const objects CAN change)
+- add/update: obj.phone = "..." · delete obj.active
+- objects are references: b = a → same object · {a:1} === {a:1} → false
+
+## Methods
+name() {                       ← shorthand: NO => and NO arrow
+  return this.price * 1.16;    ← this = the object BEFORE the dot
+},
+- call it: obj.name()  · obj.name (no ()) = the function itself
+- arrows are fine INSIDE a method (reduce callbacks), never AS the method
+- reuse other methods: this.totalHours()
+
+# Day 32: Iterating objects + arrays of objects
+
+## Looping over an object
+for (const key in obj) {
+  obj[key]          ← BRACKETS (key is a variable) — obj.key looks for "key"!
+}
+- for...in → KEYS of an object · for...of → VALUES of an array
+
+## Object.* (turn an object into arrays → use any array method)
+- Object.keys({a:1, b:2})    → ["a", "b"]       · .length = number of properties
+- Object.values({a:1, b:2})  → [1, 2]           · sum with reduce
+- Object.entries({a:1})      → [["a", 1]]       · an array OF pairs: entry[0] key, entry[1] value
+- Object.fromEntries([["a", 1]]) → {a: 1}       · back to an object
+
+## Arrays of objects
+- list[1].amount → index first, then name
+- for (const sale of list) { sale.amount }
+- one field from each: list.map((x) => x.name)
+
+## Grouping into a summary object
+const totals = {};
+for (const sale of list) {
+  const key = sale[field];                     ← any field, chosen by a variable
+  totals[key] = (totals[key] ?? 0) + sale.amount;
+}
+- first time: undefined ?? 0 → creates it · next times: adds to it
+- count instead of sum: + 1
+
+## Keep the best so far
+let best = ""; let max = 0;
+for (const entry of Object.entries(obj)) {
+  if (entry[1] > max) { max = entry[1]; best = entry[0]; }
+}

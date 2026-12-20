@@ -390,7 +390,120 @@ console.log(salaries);   // [1000, 2000, 500] 😬
 };
 
 
+Day 30 
+you mean this one: Best seller: Ana ($2950). i have a question, what is hardcoded? is a term that i keep listening
+
+1. with slice you get a part of the array and splice make something similar but it modifies the original array
+2. map-when you want to change the values of the whole array. 
+filter- when you want only the values that fulfill the parameter you set. 
+find- when you want to get the first true value.
+reduce- when you want to make an accumulator or a loop
+3. when you tried to assign another const to you array, that const is just a reference to the array, it directs you to the array and value is what is inside the array
+4. 3, [1,2,3]
+5. 3, [1,2]
+6. 8
+7. 3
+8. 12, [12,30]
+9. []
+10. 9
+11. ["b", "c", "d"]
+12. 5
+13.  const names = ["Ana", "Luis", "Marta"];
+for (let i = 0; i < names.length; i++) {
+  console.log(`${i + 1}. ${names[i]}`);
+}
+// with = you get off by one,
+14. const countExpensive = (prices) =>
+  prices.reduce((count, price) => price > 1000 ? count + 1: count,0);  
+
+15. const firstColumn = (table) => table.map((row) => row[0]);
+
+retro
+1. arrays, sometimes slice, map, filter, reduce sometimes, reference, value no. but i feel better this week, this is the type of weeks you feel that you are making progress.
+2. well, some functions in the build part were really hard to visualized, but at the end i understood everything.
+3. it felt lighter and i liked that cause sometimes i feel really tired and i tried to make the drills answer after a long day and honestly i cant remember anything thats the reason sometimes everything looks good and some days i made terrrible mistakes.
+4. keep it, just tell me how much information you are not teaching me with that.
 
 
+day 31
+warm up 
+1. 5
+2. true, 9
+3. ["b","c"]
+4. 6
+5. const countExpensive = (prices) =>  prices.reduce((acc, n) => n > 1000 ? acc + 1 : acc, 0);
+
+task 1
+a) undefined
+b) 500
+c) 600
+d) typeError, is not an array
+
+wrap
+one sentence: an object is a group of named values and an array is a list of values that could be numbers, strings, etc.
+
+1. property in a value in the object and is key:value
+2. dot is when you are reading a property inside an object
+and the brackets are when the key is store in a variable
+3. it means the name of the object and because i dont remember
+4. 2
+5. undefined
+6. juarez
+7. 450
+8. 5
+9. x:1
+10. 2
+11.  undefined
+12. "logo"
+13. const user = {
+  name: "Luis",
+  greet() => `Hola ${this.name}`, // dont use : with methods
+};
+14. const product = {
+  name: "logo",
+  price: 3500,
+  withTax() {
+    return this.price * 1.16;
+  }
+};
+15.  const order = { items: [100, 250, 50] };
+order.total() => {items.reduce((acc, n) => acc + n,0)};
+
+
+day 32
+warm up
+1. const shop = { name: "Café", hello() {return `Hola ${this.name}`}};
+2. syntax error and 450
+3. false
+4. nums.reduce((numbers, n) => n>50 ? numbers + 1: numbers,0);
+5. method
+
+task 1 predictions
+a) 3
+b) 6
+c) 1, 2, 3
+d) 9
+
+wrap
+one sentence: becare an array of objects is basically how you get the real data. so its better to work it in that way
+
+1. for..in is when you try to get a key from an object and for..of ia a value of an array
+2. keys, values and array of pairs.
+3.if the key is not null it sums the amount
+4.[a,b]
+5.[1,2]
+6.[a,1]
+7.0
+8.undefined
+9.5
+10. 2
+11. 30
+12. dont remember
+13. const prices = { logo: 3500, web: 12000 };
+for (const key in prices) {
+  console.log(prices[key]);
+}
+14. const countKeys = (obj) => Object.values(obj).reduce((acc, n) => acc + 1,0);
+15. const namesOf = (people) => people.map((person) => person.name);
 
 

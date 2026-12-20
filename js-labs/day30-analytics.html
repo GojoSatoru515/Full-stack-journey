@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Day 30: Analytics</title>
+    </head>
+    <body>
+        <h1>Analytics</h1>
+        <script>
+        const products   = ["Logo", "Website", "Cards", "Logo", "Website", "Social Kit", "Cards", "Website"];
+        const categories = ["Branding", "Web", "Print", "Branding", "Web", "Social", "Print", "Web"];
+        const months     = ["Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec"];
+        const amounts    = [3500, 12000, 800, 4200, 9500, 11000, 950, 15000];  
+        
+        const moneyRound = (amount) => Math.round(amount *100) / 100;
+
+        const total = (list) => moneyRound(list.reduce((acc,amount) => acc + amount, 0));
+
+        const average = (list) => {
+            const sum = total(list);
+            return list.length > 0 ? sum / list.length : 0;
+        };
+
+        const amountsWhere = (amounts, labels, label) =>{
+            const filtered = amounts.filter((amount,index) => labels[index] === label);
+            return filtered;
+        }; 
+        
+        const uniqueValues = (list) => list.filter((item, i) => list.indexOf(item) === i);
+
+        const revenueBy = (amounts, labels) => {
+            const uniqueLabels = uniqueValues(labels);
+            const revenue = uniqueLabels.map((label) => total(amountsWhere(amounts, labels, label)));
+            return revenue;
+        };
+
+        const bestOf = (amounts, labels) => {
+            const uniqueLabels = uniqueValues(labels);
+            const revenue = revenueBy(amounts, labels);
+            const best = revenue.reduce((acc, n) => n>acc ? n : acc, 0);
+            const bestIndex = revenue.indexOf(best);
+            return `${uniqueLabels[bestIndex]} ($${best})`;
+        };
+
+        const topSales = (amounts, names, n) => {
+            const indexes = amounts.map((amount, i) => i);
+            const sortedIndexes = indexes.sort((a, b) => amounts[b] - amounts[a]);
+            const top = sortedIndexes.slice(0,n);
+            return top.map((i) => `${names[i]} $${amounts[i]}`);
+        };
+
+        console.log(`=== Q4 Sales Report ===`);
+        console.log(`Total: $${total(amounts).toFixed(2)} | Average: $${average(amounts).toFixed(2)}`);
+
+        const names = uniqueValues(categories);
+        const revenue = revenueBy(amounts, categories);
+        names.forEach((name, i) => console.log(`${name} : $${revenue[i]}`));
+    
+        console.log(`Best category: ${bestOf(amounts, categories)}`);
+        console.log(`Best month: ${bestOf(amounts, months)}`);
+        console.log(`Top 3: ${topSales(amounts, products, 3).join(" | ")}`);
+
+        console.log(topSales(amounts, products, 3));   // ["Website $15000", "Website $12000", "Social Kit $11000"]
+        console.log(topSales(amounts, products, 1));   // ["Website $15000"]
+        console.log(amounts);                          // [3500, 12000, 800, 4200, 9500, 11000, 950, 15000] ← unchanged
+
+        console.log(revenueBy(amounts, categories));   // [7700, 36500, 1750, 11000]
+        console.log(revenueBy(amounts, months));       // [16300, 24700, 15950]
+        console.log(bestOf(amounts, categories));      // Web ($36500)
+        console.log(bestOf(amounts, months));          // Nov ($24700)
+        
+
+
+        console.log(amountsWhere(amounts, categories, "Web"));  // [12000, 9500, 15000]
+        console.log(amountsWhere(amounts, months, "Nov"));      // [4200, 9500, 11000]
+        console.log(amountsWhere(amounts, months, "Jan"));      // []
+        console.log(uniqueValues(categories));                  // ["Branding", "Web", "Print", "Social"]
+        console.log(uniqueValues(months));                      // ["Oct", "Nov", "Dec"]
+
+        console.log(total(amounts));     // 56950
+        console.log(average(amounts));   // 7118.75
+        console.log(average([]));        // 0
+
+
+        </script>
+    </body>
+</html>
