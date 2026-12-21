@@ -507,3 +507,38 @@ for (const key in prices) {
 15. const namesOf = (people) => people.map((person) => person.name);
 
 
+day 33
+warm up
+1. undefined, put o[k]
+2. the object, the client object
+3. undefined
+4. ["a",1]
+5. const namesOf = (people) => people.map((person) => person.name); // i belive is the same question as the 15 from the yesterdays wrap
+
+task 1
+a) undefined
+b) 30
+c) Anon
+d) [20,50]
+
+wrap 
+one sentence: is a way of calling the variables inside an object easier
+
+1. an object destructuring is to calling the values of an object easier and array destructuring is to called the positions easier
+2. you use brackets and you give it a default by putting ="default" to the property inside the brackets
+3. when its posible that you dont have the value for some propeties
+4. 5
+5. undefined
+6. 5
+7. 3
+8. 3
+9. "y"
+10. 8
+11. juarez
+12. 5
+13. const names = sales.map(({ product }) => product);// you missed ()
+14. const fullName = ({first, last}) => `${first} ${last}`;
+15. const cheapNames = (products) => products.filter(({price}) => price<1000).map(({name}) => `${name}`);
+
+
+

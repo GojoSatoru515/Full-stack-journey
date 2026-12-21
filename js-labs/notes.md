@@ -250,3 +250,29 @@ let best = ""; let max = 0;
 for (const entry of Object.entries(obj)) {
   if (entry[1] > max) { max = entry[1]; best = entry[0]; }
 }
+
+# Day 33: Destructuring = take values OUT into variables
+
+## Objects → by NAME
+const { name, rate } = client;          // same as: const name = client.name; ...
+const { email } = client;               // missing → undefined
+const { name: clientName } = client;    // RENAME with a colon
+const { phone = "No phone" } = client;  // DEFAULT with =  (only if undefined! 0 / "" are kept)
+const { address: { city } } = client;   // NESTED: mirror the shape (creates only city)
+
+## Arrays → by POSITION
+const [first, second] = list;
+const [a, , c] = list;                  // skip with an empty slot
+for (const [key, value] of Object.entries(obj)) { ... }
+
+## In parameters (ONE arrow, the shape IS the parameter)
+const label = ({ name, company }) => `${name} (${company})`;
+const f = ({ name, phone = "No phone", address: { city } }) => ...
+⚠️ two arrows in a row = a factory (returns a function)
+
+## In callbacks (parentheses required!)
+list.map(({ product }) => product)
+list.filter(({ amount }) => amount > 1000)
+list.reduce((acc, { amount }) => acc + amount, 0)
+- variable field → still brackets: list.filter((s) => s[field] === value)
+

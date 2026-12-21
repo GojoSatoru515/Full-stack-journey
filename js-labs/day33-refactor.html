@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Day 33: Refactor</title>
+    </head>
+    <body>
+        <h1>Refactor</h1>
+        <script>
+        const sales = [
+  { product: "Logo",       category: "Branding", month: "Oct", amount: 3500 },
+  { product: "Website",    category: "Web",      month: "Oct", amount: 12000 },
+  { product: "Cards",      category: "Print",    month: "Oct", amount: 800 },
+  { product: "Logo",       category: "Branding", month: "Nov", amount: 4200 },
+  { product: "Website",    category: "Web",      month: "Nov", amount: 9500 },
+  { product: "Social Kit", category: "Social",   month: "Nov", amount: 11000 },
+  { product: "Cards",      category: "Print",    month: "Dec", amount: 950 },
+  { product: "Website",    category: "Web",      month: "Dec", amount: 15000 },
+];
+        const client1 = {
+        name: "Ana López",
+        company: "Estudio Norte",
+        address: { city: "Chihuahua", state: "Chih." },
+        };
+        const client2 = {
+        name: "Luis Pérez",
+        company: "Café La Sierra",
+        address: { city: "Juárez", state: "Chih." },
+        phone: "656-555-0101",
+        };
+
+        const formatSummary = (obj) => 
+        Object.entries(obj).map(([key, value]) => `${key}: $${value.toFixed(2)}`);
+        
+        const bestKey = (obj) => {
+            let best = "";
+            let max = 0;
+            for(const [key, value] of Object.entries(obj)){
+                if(value > max){
+                    max = value;
+                    best = key;
+                }
+            }
+            return best;
+        };
+
+        const salesOver = (list, min) =>
+            list.filter(({amount}) => amount>=min).map(({product, month}) => `${product} (${month})`);
+        
+        const totalFor = (list, field, value) => 
+            list.filter((sale) => sale[field] === value).reduce((acc, {amount}) => acc + amount, 0);
+            
+
+        const describeClient = ({name, company, address: {city}, phone = "No phone"}) => `${name} | ${company} | ${city} | ${phone}`;
+
+        console.log(formatSummary({ Branding: 7700, Web: 36500 }));   // ["Branding: $7700.00", "Web: $36500.00"]
+        console.log(bestKey({ Oct: 16300, Nov: 24700, Dec: 15950 })); // Nov
+
+        console.log(salesOver(sales, 10000));   // ["Website (Oct)", "Social Kit (Nov)", "Website (Dec)"]
+        console.log(salesOver(sales, 20000));   // []
+
+        console.log(totalFor(sales, "category", "Web"));   // 36500
+        console.log(totalFor(sales, "month", "Nov"));      // 24700
+        console.log(totalFor(sales, "product", "Logo"));   // 7700
+        console.log(totalFor(sales, "month", "Jan"));      // 0
+
+        console.log(describeClient(client1));   // Ana López | Estudio Norte | Chihuahua | No phone
+        console.log(describeClient(client2));   // Luis Pérez | Café La Sierra | Juárez | 656-555-0101
+
+        </script>
+    </body>
+</html>
